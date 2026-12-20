@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+
+  <model name="table">
+
+    <!-- 테이블은 지면에 고정 -->
+    <static>true</static>
+
+    <!-- ================================= -->
+    <!-- Table Top                         -->
+    <!-- ================================= -->
+
+    <link name="table_top">
+      <pose>0 0 1.15 0 0 0</pose>
+
+      <collision name="collision">
+        <geometry>
+          <box>
+            <size>2.0 1.0 0.1</size>
+          </box>
+        </geometry>
+        <!-- 상자가 가라앉지 않게 하는 접촉 강성과 감쇠 (상자와 같은 값) -->
+        <surface>
+          <contact>
+            <ode>
+              <kp>100000.0</kp>    <!-- 1e7에서는 접촉 계산이 불안정해 상자가 가라앉음 -->
+              <kd>1000.0</kd>      <!-- 충격 흡수(감쇠) -->
+              <min_depth>0.001</min_depth> <!-- 1mm 이상 파고들지 않도록 강제 -->
+              <max_vel>0.01</max_vel>      <!-- 충돌 튕김 억제 -->
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>2.0 1.0 0.1</size>
+          </box>
+        </geometry>
+      </visual>
+    </link>
+
+    <!-- ================================= -->
+    <!-- Leg 1                             -->
+    <!-- ================================= -->
+    <link name="leg1">
+      <pose>0.85 0.40 0.55 0 0 0</pose>
+      <collision name="collision">
+        <geometry>
+          <box>
+            <size>0.1 0.1 1.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>0.1 0.1 1.1</size>
+          </box>
+        </geometry>
+      </visual>
+    </link>
+
+    <!-- ================================= -->
+    <!-- Leg 2                             -->
+    <!-- ================================= -->
+    <link name="leg2">
+      <pose>0.85 -0.40 0.55 0 0 0</pose>
+      <collision name="collision">
+        <geometry>
+          <box>
+            <size>0.1 0.1 1.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>0.1 0.1 1.1</size>
+          </box>
+        </geometry>
+      </visual>
+    </link>
+
+    <!-- ================================= -->
+    <!-- Leg 3                             -->
+    <!-- ================================= -->
+    <link name="leg3">
+      <pose>-0.85 0.40 0.55 0 0 0</pose>
+      <collision name="collision">
+        <geometry>
+          <box>
+            <size>0.1 0.1 1.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>0.1 0.1 1.1</size>
+          </box>
+        </geometry>
+      </visual>
+    </link>
+
+    <!-- ================================= -->
+    <!-- Leg 4                             -->
+    <!-- ================================= -->
+    <link name="leg4">
+      <pose>-0.85 -0.40 0.55 0 0 0</pose>
+      <collision name="collision">
+        <geometry>
+          <box>
+            <size>0.1 0.1 1.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>0.1 0.1 1.1</size>
+          </box>
+        </geometry>
+      </visual>
+    </link>
+
+  </model>
+</sdf>

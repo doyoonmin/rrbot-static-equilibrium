@@ -1,0 +1,5 @@
+build/
+install/
+log/
+__pycache__/
+TODO_CLAUDE_CODE.md

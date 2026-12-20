@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<!--
+  robot_state_publisher와 gazebo_ros2_control에 넘기는 robot_description.
+  실제 형상과 물성은 models/rrbot/model.sdf에 있고, 여기에는 관절 구조와
+  ros2_control 인터페이스만 적습니다. 관절 위치는 model.sdf와 같습니다.
+-->
+<robot name="rrbot">
+  <link name="base_link"/>
+  <link name="link1"/>
+  <joint name="base_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="link1"/>
+  </joint>
+
+  <!-- joint1: 기둥 꼭대기 (높이 1.9 m) -->
+  <link name="link2"/>
+  <joint name="joint1" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="0 0 1.9" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.14" upper="3.14" effort="1000" velocity="10.0"/>
+  </joint>
+
+  <!-- joint2: 링크2 끝 (0.9 m) -->
+  <link name="link3"/>
+  <joint name="joint2" type="revolute">
+    <parent link="link2"/>
+    <child link="link3"/>
+    <origin xyz="0.9 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.14" upper="3.14" effort="1000" velocity="10.0"/>
+  </joint>
+
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+    <joint name="joint1">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint2">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+</robot>

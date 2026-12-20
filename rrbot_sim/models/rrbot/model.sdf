@@ -1,0 +1,68 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="rrbot">
+    <static>false</static>
+    <link name="base_link">
+      <pose>0 0 0 0 0 0</pose>
+    </link>
+    <joint name="base_fixed" type="fixed">
+      <parent>world</parent>
+      <child>base_link</child>
+    </joint>
+
+    <!-- Link 1: 기둥 높이를 1.9m로 낮춤 (상자 1.4m + 링크3 0.5m) -->
+    <link name="link1">
+      <pose>0 0 0.95 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.1 0.1 1.9</size></box></geometry></collision>
+      <visual name="visual"><geometry><box><size>0.1 0.1 1.9</size></box></geometry><material><ambient>1.0 0.5 0.0 1</ambient><diffuse>1.0 0.5 0.0 1</diffuse></material></visual>
+      <inertial><mass>10.0</mass><inertia><ixx>3.0</ixx><ixy>0</ixy><ixz>0</ixz><iyy>3.0</iyy><iyz>0</iyz><izz>0.01</izz></inertia></inertial>
+    </link>
+    <joint name="joint_link1_base" type="fixed">
+      <parent>base_link</parent>
+      <child>link1</child>
+    </joint>
+
+    <!-- Joint 1: 1.9m 지점에 부착 -->
+    <joint name="joint1" type="revolute">
+      <pose relative_to="link1">0 0 0.95 0 0 0</pose>
+      <parent>link1</parent>
+      <child>link2</child>
+      <axis><xyz>0 1 0</xyz><limit><lower>-3.14</lower><upper>3.14</upper><effort>1000</effort><velocity>10.0</velocity></limit><dynamics><damping>0.1</damping><friction>0.01</friction></dynamics></axis>
+    </joint>
+
+    <!-- Link 2: 0.9m -->
+    <link name="link2">
+      <pose relative_to="joint1">0.45 0 0 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.9 0.08 0.08</size></box></geometry></collision>
+      <visual name="visual"><geometry><box><size>0.9 0.08 0.08</size></box></geometry><material><ambient>1.0 0.5 0.0 1</ambient><diffuse>1.0 0.5 0.0 1</diffuse></material></visual>
+      <inertial><mass>2.0</mass><inertia><ixx>0.002</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.135</iyy><iyz>0</iyz><izz>0.135</izz></inertia></inertial>
+    </link>
+
+    <!-- Joint 2 -->
+    <joint name="joint2" type="revolute">
+      <pose relative_to="link2">0.45 0 0 0 0 0</pose>
+      <parent>link2</parent>
+      <child>link3</child>
+      <axis><xyz>0 1 0</xyz><limit><lower>-3.14</lower><upper>3.14</upper><effort>1000</effort><velocity>10.0</velocity></limit><dynamics><damping>0.1</damping><friction>0.01</friction></dynamics></axis>
+    </joint>
+
+    <!-- Link 3: 0.5m (0도일 때 수평으로 뻗도록 X축 정렬) -->
+    <link name="link3">
+      <pose relative_to="joint2">0.25 0 0 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.5 0.08 0.08</size></box></geometry></collision>
+      <visual name="visual"><geometry><box><size>0.5 0.08 0.08</size></box></geometry><material><ambient>1.0 0.5 0.0 1</ambient><diffuse>1.0 0.5 0.0 1</diffuse></material></visual>
+      <inertial><mass>1.0</mass><inertia><ixx>0.02</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.02</iyy><iyz>0</iyz><izz>0.001</izz></inertia></inertial>
+    </link>
+
+    <!-- ROS 2 Control -->
+    <ros2_control name="GazeboSystem" type="system">
+      <hardware><plugin>gazebo_ros2_control/GazeboSystem</plugin></hardware>
+      <joint name="joint1"><command_interface name="effort"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+      <joint name="joint2"><command_interface name="effort"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+    </ros2_control>
+    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+      <parameters>__CONTROLLERS_YAML__</parameters>
+      <robot_param_node>robot_state_publisher</robot_param_node>
+    </plugin>
+  </model>
+</sdf>
